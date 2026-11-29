@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hotel Aahok Na · আহক না · Dergaon, Assam</title>
+<meta name="description" content="Hotel Aahok Na — Assamese thalis, tandoor, fresh river fish, bonfire evenings and comfortable rooms on the highway near Dergaon, Assam. Estd. 2022.">
+<meta property="og:title" content="Hotel Aahok Na · Good Food… Good Mood">
+<meta property="og:description" content="Assamese hospitality on the highway near Dergaon, Assam.">
+<meta property="og:image" content="assets/img/img02.jpg">
+<meta name="theme-color" content="#0e0b09">
+<link rel="icon" href="assets/img/img21.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"Hotel Aahok Na","alternateName":"আহক না","foundingDate":"2022","servesCuisine":["Assamese","North Indian","Tandoor","Fast Food"],"geo":{"@type":"GeoCoordinates","latitude":26.6916445,"longitude":93.9395466},"address":{"@type":"PostalAddress","addressLocality":"Dergaon","addressRegion":"Assam","addressCountry":"IN"},"sameAs":["https://www.instagram.com/hotelaahokna","https://www.facebook.com/hotelaahokna"]}
+</script>
+</head>
+<body class="is-intro">
+
+<!-- ============ INTRO: globe → Guwahati → Nagaon → Dergaon → Aahok Na ============ -->
+<section id="intro" aria-label="Journey to Hotel Aahok Na">
+  <div class="intro-stars" aria-hidden="true"></div>
+  <div id="globe"></div>
+  <div class="intro-grade" aria-hidden="true"></div>
+  <div class="intro-loading" id="introLoading"><i></i>Preparing your journey</div>
+  <div class="intro-brand">
+    <span class="as">আহক না</span>
+    <span>Hotel Aahok Na</span>
+  </div>
+  <div class="intro-card" id="introCard" aria-live="polite">
+    <p class="k" id="introKicker"></p>
+    <h2 id="introTitle"></h2>
+    <p class="m" id="introMeta"></p>
+  </div>
+  <div class="intro-track">
+    <div class="intro-bar"><i id="introBar"></i></div>
+    <ol id="introSteps">
+      <li data-step="earth">Earth</li>
+      <li data-step="guwahati">Guwahati</li>
+      <li data-step="nagaon">Nagaon</li>
+      <li data-step="dergaon">Dergaon</li>
+      <li data-step="hotel">Aahok Na</li>
+    </ol>
+  </div>
+  <button class="intro-skip" id="skipIntro" type="button">Skip <span aria-hidden="true">→</span></button>
+</section>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#home" aria-label="Hotel Aahok Na home">
+    <img src="assets/img/img21.jpg" alt="">
+    <span><b>Aahok Na</b><small>Good Food… Good Mood</small></span>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#story">Story</a>
+    <a href="#menu">Menu</a>
+    <a href="#stay">Stay</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn-sm nav-cta" href="https://www.google.com/maps/dir/?api=1&destination=26.6916445,93.9395466" target="_blank" rel="noopener">Directions</a>
+  <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ============ HERO: the arrival film ============ -->
+<section class="hero" id="home">
+  <video class="hero-bg" id="heroBg" muted playsinline preload="auto" aria-hidden="true"></video>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <div class="hero-copy reveal">
+      <p class="eyebrow">Estd. 2022 · On the highway near Dergaon, Assam</p>
+      <h1>Aahok Na<span class="as">আহক না</span></h1>
+      <p class="hero-lede">“Do come in.” Two words every Assamese home says at the door — and the promise we keep at every table, every plate, every bonfire night.</p>
+      <div class="hero-actions">
+        <a class="btn" href="#menu">See what's cooking</a>
+        <button class="btn btn-ghost" id="replayJourney" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10h-2a8 8 0 1 1-2.35-5.65L15 9h7V2l-2.93 2.93A9.97 9.97 0 0 0 12 2Z"/></svg>Replay the journey</button>
+      </div>
+    </div>
+    <figure class="hero-film reveal">
+      <video id="heroFilm" muted playsinline preload="auto"></video>
+      <figcaption>
+        <span class="film-chapter" id="filmChapter">Chapter 1</span>
+        <span class="film-title" id="filmTitle">Off the highway</span>
+      </figcaption>
+      <button class="film-sound" id="filmSound" type="button" aria-label="Turn sound on">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3Zm13.6 3a4.5 4.5 0 0 0-2.6-4v8a4.5 4.5 0 0 0 2.6-4Z"/></svg>
+      </button>
+    </figure>
+  </div>
+  <ol class="journey" id="journey" aria-label="The journey to Aahok Na">
+    <li class="done" data-km="0"><b>Guwahati</b><small>Start</small></li>
+    <li class="done" data-km="124"><b>Nagaon</b><small>124 km</small></li>
+    <li class="done" data-km="277"><b>Dergaon</b><small>~280 km</small></li>
+  </ol>
+
+</section>
+
+<!-- ============ STORY ============ -->
+<section class="story section" id="story">
+  <div class="wrap story-grid">
+    <div class="story-text reveal">
+      <p class="eyebrow">Our story</p>
+      <h2>A roadside hearth with a <em>homemade</em> heart</h2>
+      <p>Hotel Aahok Na sits on the highway just before Dergaon — about three and a half hours from Guwahati, past Nagaon, where the road opens into the green heart of Upper Assam. Bamboo, thatch and warm lights mark the gate; a bonfire crackles in the courtyard; and inside, the kitchen is busy with thalis, tandoor and the day's fresh catch.</p>
+      <p>Travellers stop for a meal and stay for the conversation. Families come for weekend lunches. Friends from across the world have found their way here — and left with full plates and fuller hearts.</p>
+      <div class="stats">
+        <div><b data-count="2022">2022</b><span>Established</span></div>
+        <div><b>~280<small>km</small></b><span>from Guwahati</span></div>
+        <div><b>3</b><span>ways to dine — inside, courtyard, by the fire</span></div>
+      </div>
+    </div>
+    <div class="story-collage reveal">
+      <img class="c1" src="assets/img/img29.jpg" alt="Guests at an umbrella table in the courtyard at dusk" loading="lazy">
+      <img class="c2" src="assets/img/img01.jpg" alt="Bonfire beside courtyard seating at night" loading="lazy">
+      <img class="c3" src="assets/img/img21.jpg" alt="Hotel Aahok Na illuminated sign, Estd 2022" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCES ============ -->
+<section class="exp section" id="experiences">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">The Aahok Na experience</p>
+      <h2>Come hungry. Leave happy.</h2>
+    </div>
+    <div class="exp-grid">
+      <article class="exp-card reveal" style="--bg:url(assets/img/img06.jpg)">
+        <span>01</span><h3>Assamese Thali</h3><p>Rice, dal, bhaji, pitika, fish and greens — served on brass and banana leaf, the way home tastes.</p>
+      </article>
+      <article class="exp-card reveal" style="--bg:url(assets/img/img14.jpg)">
+        <span>02</span><h3>Tandoor &amp; Kebabs</h3><p>Smoky skewers, tikka and tandoori fresh off the coals, with mint chutney and onion rings.</p>
+      </article>
+      <article class="exp-card reveal" style="--bg:url(assets/img/img01.jpg)">
+        <span>03</span><h3>Bonfire Evenings</h3><p>Pull up a chair by the fire in the courtyard — winter nights on the highway were made for this.</p>
+      </article>
+      <article class="exp-card reveal" style="--bg:url(assets/img/img32.jpg)">
+        <span>04</span><h3>Rest &amp; Stay</h3><p>Clean, bright rooms for travellers who want to break the long drive and start fresh.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MENU ============ -->
+<section class="menu section" id="menu">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">From our kitchen</p>
+      <h2>Signature plates</h2>
+      <p class="sub">A taste of what comes out of the Aahok Na kitchen. Ask your server for today's specials.</p>
+    </div>
+    <div class="dish-rail" id="dishRail">
+      <figure class="dish reveal"><img src="assets/img/img02.jpg" alt="Aahok Na veg thali with dal, bhaji and papad" loading="lazy"><figcaption><b>Aahok Na Thali</b><span>Dal · bhaji · papad · chutney</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img06.jpg" alt="Traditional Assamese thali on banana leaf" loading="lazy"><figcaption><b>Banana-leaf Thali</b><span>Traditional Assamese spread</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img17.jpg" alt="Tandoori chicken with onion rings" loading="lazy"><figcaption><b>Tandoori Chicken</b><span>Off the coals, with mint chutney</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img14.jpg" alt="Kebab skewers" loading="lazy"><figcaption><b>Seekh &amp; Tikka Skewers</b><span>Charcoal grilled</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img16.jpg" alt="Steamed momos with red chutney" loading="lazy"><figcaption><b>Momos</b><span>Steamed, with fiery chutney</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img22.jpg" alt="Chicken tikka platter" loading="lazy"><figcaption><b>Tikka Platter</b><span>With pickled onions</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img25.jpg" alt="Kathi rolls" loading="lazy"><figcaption><b>Rolls</b><span>Wrapped and ready for the road</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img08.jpg" alt="Grilled mushrooms and onions" loading="lazy"><figcaption><b>Grilled Mushroom</b><span>Smoky, herby, vegetarian</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img23.jpg" alt="Chicken starter plate" loading="lazy"><figcaption><b>Chef's Starter</b><span>Crisp and plated to share</span></figcaption></figure>
+      <figure class="dish reveal"><img src="assets/img/img07.jpg" alt="Fresh green salad" loading="lazy"><figcaption><b>Fresh Salad</b><span>Cucumber · onion · lime · chilli</span></figcaption></figure>
+    </div>
+    <div class="rail-nav">
+      <button type="button" data-dir="-1" aria-label="Previous dishes">←</button>
+      <button type="button" data-dir="1" aria-label="Next dishes">→</button>
+    </div>
+
+    <div class="specials">
+      <div class="specials-copy reveal">
+        <p class="eyebrow">Specials board</p>
+        <h3>Festival specials, matka chai &amp; fast food</h3>
+        <p>We celebrate the season on the plate — from Mahalaya puri-sabji to kochu pitika and aloo paratha with dahi. Scan the QR at your table for the full menu.</p>
+        <img class="qr" src="assets/img/img15.jpg" alt="Our menu — scan the QR code at your table" loading="lazy" data-lightbox>
+      </div>
+      <div class="posters">
+        <img src="assets/img/img09.jpg" alt="Mahalaya special puri sabji poster" loading="lazy" data-lightbox class="reveal">
+        <img src="assets/img/img10.jpg" alt="Aloo paratha with dahi poster" loading="lazy" data-lightbox class="reveal">
+        <img src="assets/img/img13.jpg" alt="Special kochu pitika poster" loading="lazy" data-lightbox class="reveal">
+        <img src="assets/img/img12.jpg" alt="Fast food menu card with prices" loading="lazy" data-lightbox class="reveal">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REELS ============ -->
+<section class="reels section" id="reels">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Life at Aahok Na</p>
+      <h2>Moments, as they happen</h2>
+    </div>
+    <div class="reel-grid">
+      <figure class="reel reveal"><video src="assets/video/vid04.mp4" poster="assets/video/vid04.jpg" muted loop playsinline preload="none"></video><figcaption>Fresh from the river</figcaption></figure>
+      <figure class="reel reveal"><video src="assets/video/vid06.mp4" poster="assets/video/vid06.jpg" muted loop playsinline preload="none"></video><figcaption>Full tables, full hearts</figcaption></figure>
+      <figure class="reel reveal"><video src="assets/video/vid03.mp4" poster="assets/video/vid03.jpg" muted loop playsinline preload="none"></video><figcaption>Friends from far away</figcaption></figure>
+      <figure class="reel reveal"><video src="assets/video/vid01.mp4" poster="assets/video/vid01.jpg" muted loop playsinline preload="none"></video><figcaption>Kitchen, courtyard &amp; fire</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STAY ============ -->
+<section class="stay section" id="stay">
+  <div class="wrap stay-grid">
+    <div class="stay-media reveal">
+      <img class="big" src="assets/img/img30.jpg" alt="Room with bed, rug and table" loading="lazy" data-lightbox>
+      <img src="assets/img/img33.jpg" alt="Room with bed and red rug" loading="lazy" data-lightbox>
+      <img src="assets/img/img34.jpg" alt="Room with two chairs and table" loading="lazy" data-lightbox>
+      <img src="assets/img/img31.jpg" alt="View into a room through the door" loading="lazy" data-lightbox>
+    </div>
+    <div class="stay-copy reveal">
+      <p class="eyebrow">Stay the night</p>
+      <h2>Break the long drive in comfort</h2>
+      <p>Bright, freshly-painted rooms with clean linen, a sitting corner and a warm meal just steps away. Perfect for travellers on the Guwahati – Jorhat stretch who would rather arrive rested.</p>
+      <ul class="ticks">
+        <li>Clean beds and fresh linen</li>
+        <li>Sitting area with table &amp; chairs</li>
+        <li>Restaurant, courtyard &amp; bonfire on site</li>
+        <li>Parking right at the gate</li>
+      </ul>
+      <a class="btn" href="https://www.instagram.com/hotelaahokna" target="_blank" rel="noopener">Ask about rooms</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="gallery section" id="gallery">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Gallery</p>
+      <h2>See it for yourself</h2>
+    </div>
+    <div class="filters" role="tablist">
+      <button class="on" data-f="all">All</button>
+      <button data-f="food">Food</button>
+      <button data-f="place">The place</button>
+      <button data-f="guests">Happy guests</button>
+      <button data-f="rooms">Rooms</button>
+    </div>
+    <div class="masonry" id="masonry"></div>
+  </div>
+</section>
+
+<!-- ============ REVIEWS ============ -->
+<section class="reviews section" id="reviews">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Guest reviews</p>
+      <h2>What our guests say</h2>
+      <p class="sub">Dined or stayed with us? Your words help the next traveller find their way here.</p>
+    </div>
+    <div class="rev-layout">
+      <div class="rev-summary reveal">
+        <div class="rev-score"><b id="avgScore">–</b><div><div class="stars" id="avgStars" aria-hidden="true"></div><small id="revCount">No reviews yet</small></div></div>
+        <div class="rev-bars" id="revBars"></div>
+        <div class="rev-ext">
+          <a href="https://maps.google.com/?cid=109374584321881343" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Review on Google</a>
+          <a href="https://www.facebook.com/hotelaahokna/reviews" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Recommend on Facebook</a>
+        </div>
+      </div>
+      <form class="rev-form reveal" id="revForm" novalidate>
+        <h3>Share your experience</h3>
+        <fieldset class="rate" aria-label="Your rating">
+          <input type="radio" id="r5" name="rating" value="5"><label for="r5" title="Excellent">★</label>
+          <input type="radio" id="r4" name="rating" value="4"><label for="r4" title="Very good">★</label>
+          <input type="radio" id="r3" name="rating" value="3"><label for="r3" title="Good">★</label>
+          <input type="radio" id="r2" name="rating" value="2"><label for="r2" title="Fair">★</label>
+          <input type="radio" id="r1" name="rating" value="1"><label for="r1" title="Poor">★</label>
+        </fieldset>
+        <div class="row">
+          <label>Your name<input name="name" maxlength="40" required autocomplete="name"></label>
+          <label>Visited for
+            <select name="kind"><option>Lunch / Dinner</option><option>Stay</option><option>Family outing</option><option>Passing through</option></select>
+          </label>
+        </div>
+        <label>Your review<textarea name="text" rows="4" maxlength="600" required placeholder="What did you love? Which dish should others try?"></textarea></label>
+        <p class="form-msg" id="formMsg" role="status"></p>
+        <button class="btn" type="submit">Post review</button>
+      </form>
+    </div>
+    <div class="rev-list" id="revList"></div>
+  </div>
+</section>
+
+<!-- ============ VISIT ============ -->
+<section class="visit section" id="visit">
+  <div class="wrap visit-grid">
+    <div class="visit-copy reveal">
+      <p class="eyebrow">Find us</p>
+      <h2>On the highway, just before Dergaon</h2>
+      <p>Coming from Guwahati, take the highway east through Nagaon. About 280 km and roughly three and a half hours later, look for the bamboo gate and the glowing yellow sign just before you reach Dergaon.</p>
+      <dl class="route">
+        <div><dt>Guwahati</dt><dd>~280 km · 3 h 30 m</dd></div>
+        <div><dt>Nagaon</dt><dd>~156 km · 2 h</dd></div>
+        <div><dt>Dergaon town</dt><dd>~3 km</dd></div>
+      </dl>
+      <div class="visit-actions">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=26.6916445,93.9395466" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/place/Hotel+Aahok+Na/@26.6916445,93.9395466,17z" target="_blank" rel="noopener">Open in Google Maps</a>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/hotelaahokna" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4ZM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4ZM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1.1 1 .1 1.3.1 4s0 3-.1 4c-.1 2.7-1.4 4-4.1 4.1-1 .1-1.3.1-4 .1s-3 0-4-.1C5.3 20 4 18.7 3.9 16c-.1-1-.1-1.3-.1-4s0-3 .1-4C4 5.3 5.3 4 8 3.9c1-.1 1.3-.1 4-.1ZM12 2C9.3 2 9 2 7.9 2.1 4.3 2.2 2.2 4.2 2.1 7.9 2 9 2 9.3 2 12s0 3 .1 4.1c.1 3.6 2.2 5.7 5.8 5.8 1.1.1 1.4.1 4.1.1s3 0 4.1-.1c3.6-.1 5.7-2.2 5.8-5.8.1-1.1.1-1.4.1-4.1s0-3-.1-4.1c-.1-3.6-2.2-5.7-5.8-5.8C15 2 14.7 2 12 2Z"/></svg>
+          <span>@hotelaahokna</span>
+        </a>
+        <a href="https://www.facebook.com/hotelaahokna" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V22h3.4Z"/></svg>
+          <span>/hotelaahokna</span>
+        </a>
+      </div>
+    </div>
+    <div class="visit-map reveal">
+      <iframe title="Hotel Aahok Na on Google Maps" src="https://maps.google.com/maps?q=26.6916445,93.9395466&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <p class="foot-logo"><span class="as">আহক না</span> Hotel Aahok Na</p>
+      <p>Good Food… Good Mood. Estd. 2022.<br>On the highway near Dergaon, Assam, India.</p>
+    </div>
+    <div class="foot-links">
+      <a href="#menu">Menu</a><a href="#stay">Stay</a><a href="#gallery">Gallery</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+    </div>
+    <div class="foot-links">
+      <a href="https://www.instagram.com/hotelaahokna" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/hotelaahokna" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=26.6916445,93.9395466" target="_blank" rel="noopener">Directions</a>
+    </div>
+  </div>
+  <p class="foot-small wrap">© <span id="yr"></span> Hotel Aahok Na. Satellite imagery © Esri, Maxar, Earthstar Geographics. Route data © OpenStreetMap contributors.</p>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" aria-label="Close">×</button>
+  <button class="lb-prev" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="lb-next" aria-label="Next">›</button>
+  <p class="lb-cap"></p>
+</div>
+
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+<script src="assets/route.js"></script>
+<script src="intro.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
