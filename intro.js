@@ -18,7 +18,11 @@
   };
   const ROAD_KM = 280;               // road distance Guwahati → Aahok Na via Nagaon (OSRM)
   const ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile";
-  const SAT_MAXZOOM = 16;            // rural imagery beyond z16 is patchy, so we overzoom instead
+  const SAT_MAXZOOM = 16;
+  // On high-density (retina / phone) screens use one zoom level more detail so imagery stays crisp
+  const HI_DPI = (window.devicePixelRatio || 1) >= 1.5;
+  const TILE = HI_DPI ? 128 : 256;
+  const ZB = HI_DPI ? 1 : 0;            // rural imagery beyond z16 is patchy, so we overzoom instead
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => [...document.querySelectorAll(s)];
@@ -41,7 +45,7 @@
       $("#introTitle").textContent = title;
       $("#introMeta").textContent = meta;
       card.classList.add("show");
-    }, 450);
+    }, 280);
   }
   function step(name, progress) {
     let passed = !!name;
@@ -97,6 +101,7 @@
     return [Math.floor(((lon + 180) / 360) * n), Math.floor(((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n)];
   }
   function warm([w, s, e, n], zmin, zmax) {
+    zmin = Math.min(zmin + ZB, SAT_MAXZOOM); zmax = Math.min(zmax + ZB, SAT_MAXZOOM);
     for (let z = zmin; z <= zmax; z++) {
       const [x0, y0] = tileXY(w, n, z), [x1, y1] = tileXY(e, s, z);
       for (let x = x0; x <= x1; x++) for (let y = y0; y <= y1; y++) {
@@ -132,7 +137,7 @@
           "sky-horizon-blend": 0.5, "horizon-fog-blend": 0.7, "fog-ground-blend": 0.4,
         },
         sources: {
-          sat: { type: "raster", tileSize: 256, maxzoom: SAT_MAXZOOM, tiles: [`${ESRI}/{z}/{y}/{x}`],
+          sat: { type: "raster", tileSize: TILE, maxzoom: SAT_MAXZOOM, tiles: [`${ESRI}/{z}/{y}/{x}`],
                  attribution: "Imagery © Esri, Maxar, Earthstar Geographics · Road © OpenStreetMap" },
         },
         layers: [{ id: "sat", type: "raster", source: "sat", paint: { "raster-fade-duration": 350, "raster-saturation": -0.08, "raster-contrast": -0.04 } }],
@@ -199,7 +204,7 @@
     map.on("error", () => {});                 // a single missing tile must never stop the show
     addRouteLayers(route);
     const pins = addPins();
-    await settle(id, 4000);
+    await settle(id, 3000);
     $("#introLoading").classList.add("hide");
     $("#intro").classList.add("ready");
 
@@ -216,15 +221,15 @@
     step("earth", 0.02);
     caption("From anywhere on earth", "A table is waiting for you", "Hotel Aahok Na · Assam, India");
     const z0 = map.getZoom();
-    await animate(5200, (p) => map.jumpTo({ center: [lerp(62, 86, ease(p)), lerp(16, 22, ease(p))], zoom: z0 + 0.35 * ease(p) }), id);
+    await animate(2800, (p) => map.jumpTo({ center: [lerp(62, 86, ease(p)), lerp(16, 22, ease(p))], zoom: z0 + 0.35 * ease(p) }), id);
 
     /* 2 · One smooth descent to the whole route */
     caption("Northeast India", "Into the Brahmaputra valley", "Assam — land of tea, rivers and warm welcomes");
-    await fly({ center: ovCenter, zoom: ovZoom, pitch: ovPitch, bearing: ovBearing, duration: 6000, curve: 1.25 }, id);
+    await fly({ center: ovCenter, zoom: ovZoom, pitch: ovPitch, bearing: ovBearing, duration: 3800, curve: 1.3 }, id);
     if (!alive(id)) return;
     map.setPaintProperty("ghost", "line-opacity", 0.7);
     $("#intro").classList.add("pins");        // preview the whole road first
-    await settle(id, 1500);
+    await settle(id, 1200);
 
     /* 3 · Guwahati — the start */
     step("guwahati", 0.2);
@@ -233,7 +238,7 @@
     map.setPaintProperty("car", "circle-opacity", 1);
     map.setPaintProperty("car", "circle-stroke-opacity", 1);
     map.setPaintProperty("car-halo", "circle-opacity", 0.55);
-    await sleep(2200);
+    await sleep(1100);
 
     /* 4 · The drive — the line draws itself while the camera drifts gently, north-up */
     const road = map.getSource("road"), car = map.getSource("car");
@@ -245,40 +250,40 @@
       car.setData({ type: "Feature", geometry: { type: "Point", coordinates: pt } });
       // camera: a soft 22 % lean toward the car, heavily damped — never a hard follow
       const tx = lerp(ovCenter[0], pt[0], 0.22), ty = lerp(ovCenter[1], pt[1], 0.22);
-      cam.lng += (tx - cam.lng) * 0.035; cam.lat += (ty - cam.lat) * 0.035;
+      cam.lng += (tx - cam.lng) * 0.05; cam.lat += (ty - cam.lat) * 0.05;
       map.jumpTo({ center: [cam.lng, cam.lat], zoom: lerp(z0, z1, ease(p)), pitch: ovPitch, bearing: ovBearing });
       $("#introBar").style.width = `${(0.2 + 0.55 * (km / ROAD_KM)) * 100}%`;
       if (!caption.busy) $("#introKicker").textContent = `${Math.round(km)} km from Guwahati`;
     }, id);
 
     caption("0 km from Guwahati", "Heading east on the highway", "Through paddy fields and river country");
-    await drive(0, nagaonKm, 6500, ovZoom, ovZoom + 0.15);
+    await drive(0, nagaonKm, 3600, ovZoom, ovZoom + 0.15);
     if (!alive(id)) return;
 
     step("nagaon");
     pins.nagaon.classList.add("lit");
     caption(`${Math.round(nagaonKm)} km`, "Nagaon", "A good place to stretch — halfway there");
-    await sleep(2000);
+    await sleep(900);
 
     caption(`${Math.round(nagaonKm)} km from Guwahati`, "Towards Upper Assam", "Tea gardens and paddy fields on both sides");
-    await drive(nagaonKm, ROAD_KM, 7500, ovZoom + 0.15, ovZoom + 0.3);
+    await drive(nagaonKm, ROAD_KM, 4200, ovZoom + 0.15, ovZoom + 0.3);
     if (!alive(id)) return;
 
     step("dergaon", 0.78);
     pins.dergaon.classList.add("lit");
     caption("Almost there", "Dergaon", "Hotel Aahok Na is just before town, on the highway");
     map.setPaintProperty("car-halo", "circle-opacity", 0);
-    await sleep(1600);
+    await sleep(700);
 
     /* 5 · Arrival — one long, gentle descent; then a very slow quarter-turn */
     pins.hotel.classList.add("near");
     const b0 = ovBearing - 12;
-    await fly({ center: HOTEL, zoom: 15.6, pitch: 52, bearing: b0, duration: 7000, curve: 1.35 }, id);
+    await fly({ center: HOTEL, zoom: 15.6, pitch: 52, bearing: b0, duration: 4600, curve: 1.4 }, id);
     if (!alive(id)) return;
     step("hotel", 1);
     pins.hotel.classList.add("show");
     caption(`${ROAD_KM} km from Guwahati`, "Welcome to Hotel Aahok Na", "আহক না — do come in");
-    await animate(4200, (p) => map.jumpTo({ bearing: lerp(b0, b0 + 12, ease(p)), zoom: lerp(15.6, 15.85, ease(p)) }), id);
+    await animate(2400, (p) => map.jumpTo({ bearing: lerp(b0, b0 + 8, ease(p)), zoom: lerp(15.6, 15.75, ease(p)) }), id);
     finish(id);
   }
 
