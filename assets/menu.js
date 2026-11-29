@@ -134,7 +134,6 @@ window.AAHOK_MENU = [
   "use strict";
   const root = document.getElementById("menuBoard");
   if (!root || !window.AAHOK_MENU) return;
-  const MENU = window.AAHOK_MENU;
   const NV = /chicken|egg|mutton|fish|pork|duck|lollipop|kfc|tandoor chicken|thali/i;
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const isVeg = (it) => it[3] === "veg" ? true : it[3] === "nv" ? false : !(NV.test(it[0]) && !/^veg thali$/i.test(it[0]));
@@ -160,6 +159,8 @@ window.AAHOK_MENU = [
     </li>`;
   }
 
+  function render(MENU) {
+  if (!MENU || !MENU.length) return;
   root.innerHTML = `
     <div class="mb-tools">
       <label class="mb-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2a8 8 0 0 1 6.3 12.9l5.4 5.4-1.4 1.4-5.4-5.4A8 8 0 1 1 10 2Zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12Z"/></svg>
@@ -224,4 +225,7 @@ window.AAHOK_MENU = [
     else apply();
   });
   apply();
+  }
+  render(window.AAHOK_MENU);
+  window.AahokMenu = { render };
 })();

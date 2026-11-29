@@ -2,11 +2,10 @@
 (() => {
   "use strict";
 
-  // Optional: set to a JSON endpoint (GET → array, POST → saves one review) to share reviews across visitors.
-  const REVIEW_API = "";
-
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const D = window.AAHOK_DEFAULT;
 
   /* ================================================================
      INTRO (see intro.js) — then the arrival film
@@ -27,47 +26,47 @@
   /* ================================================================
      HERO FILM — arrival → entrance → inside → food → happy guests
      ================================================================ */
-  const CHAPTERS = [
-    { src: "vid02", label: "Arrival",   title: "Off the highway, to our gate" },
-    { src: "vid05", label: "Courtyard", title: "Lantern-lit huts & open kitchen" },
-    { src: "vid01", label: "Inside",    title: "Our sign, the grill & the bonfire" },
-    { src: "vid04", label: "Kitchen",   title: "Today's fresh catch" },
-    { src: "vid06", label: "Dining",    title: "Happy tables" },
-    { src: "vid03", label: "Guests",    title: "Friends from far away" },
-  ];
   const film = $("#heroFilm"), filmBg = $("#heroBg"), journey = $("#journey");
-  let chapter = 0;
+  const fixedStops = $$("li", journey).length;          // Guwahati · Nagaon · Dergaon
+  let CHAPTERS = [], chapter = 0, journeyItems = [];
 
-  CHAPTERS.forEach((c, i) => {
-    const li = document.createElement("li");
-    li.dataset.ch = i;
-    li.innerHTML = `<b>${c.label}</b><small>Ch. ${i + 1}</small>`;
-    li.addEventListener("click", () => startFilm(i));
-    journey.appendChild(li);
-  });
-  const journeyItems = $$("li", journey);
-  const fixedStops = journeyItems.length - CHAPTERS.length;
-
+  function setChapters(list) {
+    if (!list || !list.length) return;
+    const same = JSON.stringify(list.map((c) => c.url)) === JSON.stringify(CHAPTERS.map((c) => c.url));
+    CHAPTERS = list;
+    $$("li[data-ch]", journey).forEach((li) => li.remove());
+    CHAPTERS.forEach((c, i) => {
+      const li = document.createElement("li");
+      li.dataset.ch = i;
+      li.innerHTML = `<b>${esc(c.subtitle || `Part ${i + 1}`)}</b><small>Ch. ${i + 1}</small>`;
+      li.addEventListener("click", () => startFilm(i));
+      journey.appendChild(li);
+    });
+    journeyItems = $$("li", journey);
+    if (chapter >= CHAPTERS.length) chapter = 0;
+    paintJourney();
+    if (!same && introDone) startFilm(chapter);
+  }
   function paintJourney() {
     const active = fixedStops + chapter;
     journeyItems.forEach((li, i) => { li.classList.toggle("done", i < active); li.classList.toggle("on", i === active); });
-    journey.style.setProperty("--prog", `${(active / (journeyItems.length - 1)) * 100}%`);
+    journey.style.setProperty("--prog", `${(active / Math.max(1, journeyItems.length - 1)) * 100}%`);
   }
   function startFilm(i) {
+    if (!CHAPTERS.length) return;
     chapter = (i + CHAPTERS.length) % CHAPTERS.length;
     const c = CHAPTERS[chapter];
     film.classList.add("fade");
     setTimeout(() => {
-      film.poster = filmBg.poster = `assets/video/${c.src}.jpg`;
-      film.src = filmBg.src = `assets/video/${c.src}.mp4`;
+      film.poster = filmBg.poster = c.poster || "";
+      film.src = filmBg.src = c.url;
       $("#filmChapter").textContent = `Chapter ${chapter + 1} of ${CHAPTERS.length}`;
-      $("#filmTitle").textContent = c.title;
+      $("#filmTitle").textContent = c.title || "";
       paintJourney();
       Promise.all([film.play(), filmBg.play()]).catch(() => {});
       film.classList.remove("fade");
-      // warm the next clip
       const nx = CHAPTERS[(chapter + 1) % CHAPTERS.length];
-      const pre = document.createElement("link"); pre.rel = "prefetch"; pre.href = `assets/video/${nx.src}.mp4`; document.head.appendChild(pre);
+      const pre = document.createElement("link"); pre.rel = "prefetch"; pre.href = nx.url; document.head.appendChild(pre);
     }, film.src ? 450 : 0);
   }
   function pauseFilm() { film.pause(); filmBg.pause(); }
@@ -80,7 +79,6 @@
     soundBtn.classList.toggle("muted", film.muted);
     soundBtn.setAttribute("aria-label", film.muted ? "Turn sound on" : "Turn sound off");
   });
-  // pause the hero film when scrolled away
   new IntersectionObserver(([e]) => {
     if (!introDone) return;
     e.isIntersecting ? film.play().then(() => filmBg.play()).catch(() => {}) : pauseFilm();
@@ -110,35 +108,70 @@
     rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.8, behavior: "smooth" });
   }));
 
+  function renderDishes(list) {
+    if (!list || !list.length) return;
+    const rail = $("#dishRail");
+    rail.innerHTML = list.map((d) => `<figure class="dish reveal"><img src="${esc(d.url)}" alt="${esc(d.title)}" loading="lazy"><figcaption><b>${esc(d.title)}</b><span>${esc(d.subtitle || "")}</span></figcaption></figure>`).join("");
+    observeReveal(rail);
+  }
+
   const reelIO = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
     if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else v.pause();
   }), { threshold: 0.35 });
+  function renderReels(list) {
+    if (!list || !list.length) return;
+    const grid = $("#reelGrid");
+    $$("video", grid).forEach((v) => reelIO.unobserve(v));
+    grid.innerHTML = list.map((r) => `<figure class="reel reveal"><video src="${esc(r.url)}" poster="${esc(r.poster || "")}" muted loop playsinline preload="none"></video><figcaption>${esc(r.title || "")}</figcaption></figure>`).join("");
+    $$("video", grid).forEach((v) => reelIO.observe(v));
+    observeReveal(grid);
+  }
   $$(".reel video").forEach((v) => reelIO.observe(v));
+
+  /* ---------- single photos, texts and links ---------- */
+  function setSlots(map) {
+    for (const [key, item] of Object.entries(map || {})) {
+      if (!item || !item.url) continue;
+      $$(`[data-slot="${key}"]`).forEach((img) => { img.src = item.url; });
+      $$(`[data-slot-bg="${key}"]`).forEach((el) => el.style.setProperty("--bg", `url("${item.url}")`));
+    }
+  }
+  function applySettings(s) {
+    if (!s) return;
+    $$("[data-edit]").forEach((el) => {
+      const v = s[el.dataset.edit];
+      if (typeof v === "string" && v.trim()) el.textContent = v.trim();
+    });
+    const a = $("#announce"); a.hidden = !(s.announcement || "").trim();
+    const digits = (v) => String(v || "").replace(/[^\d+]/g, "");
+    const phone = digits(s.phone), wa = digits(s.whatsapp).replace(/^\+/, "");
+    const waUrl = wa ? `https://wa.me/${wa.length === 10 ? "91" + wa : wa}?text=${encodeURIComponent("Hello Hotel Aahok Na! ")}` : "";
+    const call = $("#callLink"); call.hidden = !phone;
+    if (phone) { call.href = `tel:${phone}`; $("span", call).textContent = s.phone; }
+    for (const el of [$("#waLink"), $("#waFloat")]) { el.hidden = !wa; if (wa) el.href = waUrl; }
+    $("#hoursLine").hidden = !(s.hours || "").trim();
+    $("#contactRow").hidden = !(phone || wa || (s.hours || "").trim());
+    $$("[data-link]").forEach((el) => {
+      const k = el.dataset.link;
+      if (k === "rooms_contact") { el.href = waUrl || s.instagram || el.href; return; }
+      if (s[k]) el.href = s[k];
+    });
+    if (s.digital_menu_url) $$('a[href^="https://hotelaahokna.netlify.app"]').forEach((el) => { el.href = s.digital_menu_url; });
+  }
 
   /* ================================================================
      GALLERY + LIGHTBOX
      ================================================================ */
-  const G = [
-    ["img02", "food", "Aahok Na thali"], ["img03", "guests", "Guests from abroad"], ["img29", "place", "Courtyard umbrella tables at dusk"],
-    ["img17", "food", "Tandoori chicken"], ["img20", "guests", "Friends, food and laughter"], ["img30", "rooms", "Guest room"],
-    ["img06", "food", "Assamese thali on banana leaf"], ["img01", "place", "Bonfire in the courtyard"], ["img05", "guests", "Family lunch"],
-    ["img14", "food", "Charcoal-grilled skewers"], ["img27", "guests", "A night out at Aahok Na"], ["img33", "rooms", "Room with red rug"],
-    ["img16", "food", "Momos with chutney"], ["img26", "place", "Lunch under the trees"], ["img19", "guests", "Smiles in the dining hall"],
-    ["img22", "food", "Tikka platter"], ["img21", "place", "Estd. 2022"], ["img24", "guests", "Winter evening, warm hearts"],
-    ["img08", "food", "Grilled mushroom"], ["img18", "guests", "Young foodie approved"], ["img32", "rooms", "Bright and clean"],
-    ["img25", "food", "Rolls"], ["img04", "guests", "Welcome at the gate"], ["img23", "food", "Chef's starter"],
-    ["img28", "rooms", "Sitting corner"], ["img07", "food", "Fresh salad"], ["img31", "rooms", "Room entrance"],
-    ["img10", "food", "Aloo paratha with dahi"], ["img13", "food", "Kochu pitika special"], ["img09", "food", "Mahalaya special"],
-    ["img34", "rooms", "Twin chairs and table"], ["img11", "food", "Fast food menu"], ["menu-card", "food", "Our menu — scan the QR"], ["banner", "place", "Local flavours, pure Assamese hospitality"],
-    ["img35", "guests", "A group visit, all smiles"], ["img41", "food", "Paneer butter masala"], ["img36", "guests", "Friends around the table"],
-    ["img37", "guests", "Lunch with the team"], ["img12", "food", "Fast food menu card"], ["img38", "guests", "A family meal"],
-    ["img39", "guests", "Second helpings coming up"], ["img40", "guests", "See you again soon"],
-  ];
   const masonry = $("#masonry");
-  masonry.innerHTML = G.map(([f, cat, cap]) =>
-    `<figure data-cat="${cat}" class="reveal"><img src="assets/img/${f}.jpg" alt="${cap}" loading="lazy" data-lightbox data-gallery></figure>`).join("");
-  observeReveal(masonry);
+  function renderGallery(list) {
+    if (!list || !list.length) return;
+    masonry.innerHTML = list.map((g) =>
+      `<figure data-cat="${esc(g.category || "place")}" class="reveal"><img src="${esc(g.url)}" alt="${esc(g.title || "")}" loading="lazy" data-lightbox data-gallery></figure>`).join("");
+    const on = $(".filters button.on");
+    if (on && on.dataset.f !== "all") $$("figure", masonry).forEach((fig) => fig.classList.toggle("hide", fig.dataset.cat !== on.dataset.f));
+    observeReveal(masonry);
+  }
   $$(".filters button").forEach((b) => b.addEventListener("click", () => {
     $$(".filters button").forEach((x) => x.classList.toggle("on", x === b));
     $$("figure", masonry).forEach((fig) => fig.classList.toggle("hide", b.dataset.f !== "all" && fig.dataset.cat !== b.dataset.f));
@@ -169,20 +202,16 @@
   });
 
   /* ================================================================
-     REVIEWS
+     REVIEWS — stored in the owner backend when connected
+     (window.AahokDB is provided by live.js); otherwise kept in this browser only.
      ================================================================ */
   const KEY = "aahokna_reviews_v1";
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const starStr = (n) => "★★★★★".split("").map((s, i) => `<span class="${i < Math.round(n) ? "" : "off"}">★</span>`).join("");
   function readLocal() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch { return []; } }
   function writeLocal(list) { try { localStorage.setItem(KEY, JSON.stringify(list)); } catch {} }
   async function loadReviews() {
-    if (REVIEW_API) { try { const r = await fetch(REVIEW_API); if (r.ok) return await r.json(); } catch {} }
+    if (window.AahokDB) { try { return await window.AahokDB.approvedReviews(); } catch {} }
     return readLocal();
-  }
-  async function saveReview(rev) {
-    if (REVIEW_API) { try { const r = await fetch(REVIEW_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(rev) }); if (r.ok) return; } catch {} }
-    writeLocal([rev, ...readLocal()]);
   }
   function renderReviews(list) {
     const n = list.length;
@@ -194,33 +223,55 @@
       const c = list.filter((r) => r.rating === s).length;
       return `<div><span>${s}★</span><i><b style="width:${n ? (c / n) * 100 : 0}%"></b></i><span>${c}</span></div>`;
     }).join("");
+    const when = (d) => new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
     $("#revList").innerHTML = n
-      ? list.map((r) => `<article class="rev-card"><header><span class="av">${esc(r.name.trim()[0] || "?").toUpperCase()}</span><div><h4>${esc(r.name)}</h4><small>${esc(r.kind)} · ${new Date(r.date).toLocaleDateString(undefined, { month: "short", year: "numeric" })}</small></div></header><div class="stars">${starStr(r.rating)}</div><p>${esc(r.text)}</p></article>`).join("")
+      ? list.map((r) => `<article class="rev-card"><header><span class="av">${esc((r.name.trim()[0] || "?").toUpperCase())}</span><div><h4>${esc(r.name)}</h4><small>${esc(r.kind)} · ${when(r.date || r.created_at)}</small></div></header><div class="stars">${starStr(r.rating)}</div><p>${esc(r.text)}</p>${r.reply ? `<div class="rev-reply"><b>Reply from Hotel Aahok Na</b><p>${esc(r.reply)}</p></div>` : ""}</article>`).join("")
       : `<p class="rev-empty">Your review will appear here. Tell the next traveller what to order!</p>`;
   }
-  loadReviews().then(renderReviews);
+  const refreshReviews = () => loadReviews().then(renderReviews);
+  refreshReviews();
   $("#revForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const f = e.target, msg = $("#formMsg");
+    const f = e.target, msg = $("#formMsg"), btn = $("button[type=submit]", f);
+    if (f.website && f.website.value) return;                 // spam trap (hidden field)
     const rating = Number((f.querySelector("input[name=rating]:checked") || {}).value || 0);
     const name = f.name.value.trim(), text = f.text.value.trim();
     msg.classList.add("err");
     if (!rating) return (msg.textContent = "Please choose a star rating.");
     if (name.length < 2) return (msg.textContent = "Please add your name.");
     if (text.length < 10) return (msg.textContent = "Tell us a little more (at least 10 characters).");
-    await saveReview({ rating, name, kind: f.kind.value, text, date: new Date().toISOString() });
-    msg.classList.remove("err");
-    msg.textContent = "Thank you! Your review has been posted. ধন্যবাদ!";
-    f.reset();
-    renderReviews(await loadReviews());
+    const rev = { rating, name, kind: f.kind.value, text };
+    btn.disabled = true;
+    try {
+      if (window.AahokDB) {
+        await window.AahokDB.submitReview(rev);
+        msg.classList.remove("err");
+        msg.textContent = "Thank you! Your review has been sent and will appear here once the hotel publishes it. ধন্যবাদ!";
+      } else {
+        writeLocal([{ ...rev, date: new Date().toISOString() }, ...readLocal()]);
+        msg.classList.remove("err");
+        msg.textContent = "Thank you! Your review has been posted. ধন্যবাদ!";
+        refreshReviews();
+      }
+      f.reset();
+    } catch (err) {
+      msg.textContent = "Sorry, we couldn't send your review just now. Please try again in a minute.";
+    } finally { btn.disabled = false; }
   });
 
   $("#yr").textContent = new Date().getFullYear();
 
   /* ================================================================
-     GO
+     Public hooks used by live.js to swap in the owner's content
      ================================================================ */
-  paintJourney();
+  window.AahokSite = { setChapters, renderDishes, renderReels, renderGallery, setSlots, applySettings, refreshReviews };
+
+  /* ================================================================
+     GO — built-in content first; live.js updates it if the backend is connected
+     ================================================================ */
+  setChapters(D.hero);
+  renderGallery(D.gallery);
+  applySettings(D.settings);
   if (!window.AahokIntro || (location.hash && location.hash !== "#home")) {
     document.body.classList.remove("is-intro");
     $("#intro").classList.add("gone");

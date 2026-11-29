@@ -420,3 +420,25 @@ h3{font-size:1.4rem}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ============ OWNER-EDITABLE EXTRAS ============ */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.announce{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(231,112,58,.16);border:1px solid rgba(231,112,58,.45);color:#ffd2b8;font-size:.9rem;font-weight:600;margin-bottom:18px}
+.announce::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 4px rgba(231,112,58,.25);animation:pulse 2s infinite}
+.announce[hidden]{display:none}
+.rev-reply{margin-top:14px;padding:12px 14px;border-left:3px solid var(--gold);background:rgba(230,180,94,.08);border-radius:0 10px 10px 0}
+.rev-reply b{font-size:.78rem;letter-spacing:.06em;color:var(--gold-2)}
+.rev-reply p{margin-top:4px;font-size:.92rem}
+.contact-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.contact-row[hidden],.contact-chip[hidden],.hours[hidden]{display:none}
+.contact-chip{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-weight:600;transition:background .3s}
+.contact-chip:hover{background:rgba(246,237,223,.08)}
+.contact-chip svg{width:18px;height:18px;fill:var(--gold)}
+.contact-chip.wa svg{fill:#25d366}
+.hours{display:flex;align-items:center;gap:8px;color:var(--cream-2);font-size:.95rem;width:100%}
+.hours svg{width:18px;height:18px;fill:var(--gold)}
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.6);transition:transform .3s}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:30px;height:30px;fill:#fff}
+.wa-float[hidden]{display:none}
+body.is-intro .wa-float{display:none}
