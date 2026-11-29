@@ -130,7 +130,10 @@
     ["img25", "food", "Rolls"], ["img04", "guests", "Welcome at the gate"], ["img23", "food", "Chef's starter"],
     ["img28", "rooms", "Sitting corner"], ["img07", "food", "Fresh salad"], ["img31", "rooms", "Room entrance"],
     ["img10", "food", "Aloo paratha with dahi"], ["img13", "food", "Kochu pitika special"], ["img09", "food", "Mahalaya special"],
-    ["img34", "rooms", "Twin chairs and table"], ["img11", "food", "Fast food menu"], ["img15", "place", "Scan for our menu"],
+    ["img34", "rooms", "Twin chairs and table"], ["img11", "food", "Fast food menu"], ["menu-card", "food", "Our menu — scan the QR"], ["banner", "place", "Local flavours, pure Assamese hospitality"],
+    ["img35", "guests", "A group visit, all smiles"], ["img41", "food", "Paneer butter masala"], ["img36", "guests", "Friends around the table"],
+    ["img37", "guests", "Lunch with the team"], ["img12", "food", "Fast food menu card"], ["img38", "guests", "A family meal"],
+    ["img39", "guests", "Second helpings coming up"], ["img40", "guests", "See you again soon"],
   ];
   const masonry = $("#masonry");
   masonry.innerHTML = G.map(([f, cat, cap]) =>

@@ -157,6 +157,14 @@ h3{font-size:1.4rem}
 .scroll-cue span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:cue 1.8s infinite}
 @keyframes cue{to{transform:translateY(14px);opacity:0}}
 
+/* ============ WELCOME BANNER ============ */
+.welcome{padding:clamp(56px,8vw,100px) 0 0}
+.welcome-banner{border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.9),0 0 0 1px rgba(246,237,223,.12);max-width:1080px;margin-inline:auto}
+.welcome-banner img{width:100%;height:auto}
+.welcome-line{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;margin-top:26px}
+.welcome-line .as{font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--gold-2)}
+.welcome-line span:last-child{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:1.05rem}
+
 /* ============ STORY ============ */
 .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,90px);align-items:center}
 .story-text p{color:var(--cream-2);margin-top:20px}
@@ -199,7 +207,7 @@ h3{font-size:1.4rem}
 .specials{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,70px);margin-top:90px;align-items:center}
 .specials-copy p:not(.eyebrow){color:var(--cream-2);margin-top:14px}
 .specials-copy h3{font-size:clamp(1.6rem,3vw,2.3rem)}
-.qr{width:150px;border-radius:14px;cursor:zoom-in}
+.qr{width:170px;box-shadow:0 20px 40px -18px rgba(0,0,0,.8);border-radius:14px;cursor:zoom-in}
 .qr-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}
 .menu-cta{margin-top:22px}
 .posters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
