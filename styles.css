@@ -303,7 +303,7 @@ h3{font-size:1.4rem}
   .nav-links.open{transform:none}
   .nav-burger{display:block}
   .nav-cta{display:none}
-  .hero{padding:90px 0 120px;justify-content:flex-end}
+  .hero{padding:150px 0 120px;justify-content:flex-end}
   .hero-inner{grid-template-columns:1fr}
   .hero-film{position:absolute;inset:0;max-width:none;max-height:none;border-radius:0;aspect-ratio:auto;box-shadow:none;z-index:-1}
   .hero-film figcaption{top:auto;bottom:auto;top:84px;left:16px;right:auto;padding:0;background:none}

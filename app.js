@@ -28,9 +28,9 @@
      HERO FILM — arrival → entrance → inside → food → happy guests
      ================================================================ */
   const CHAPTERS = [
-    { src: "vid02", label: "Highway",   title: "Off the highway, near Dergaon" },
-    { src: "vid05", label: "Main gate", title: "Arriving at the gate" },
-    { src: "vid01", label: "Inside",    title: "Courtyard, kitchen & bonfire" },
+    { src: "vid02", label: "Arrival",   title: "Off the highway, to our gate" },
+    { src: "vid05", label: "Courtyard", title: "Lantern-lit huts & open kitchen" },
+    { src: "vid01", label: "Inside",    title: "Our sign, the grill & the bonfire" },
     { src: "vid04", label: "Kitchen",   title: "Today's fresh catch" },
     { src: "vid06", label: "Dining",    title: "Happy tables" },
     { src: "vid03", label: "Guests",    title: "Friends from far away" },
