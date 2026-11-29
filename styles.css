@@ -199,7 +199,9 @@ h3{font-size:1.4rem}
 .specials{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,70px);margin-top:90px;align-items:center}
 .specials-copy p:not(.eyebrow){color:var(--cream-2);margin-top:14px}
 .specials-copy h3{font-size:clamp(1.6rem,3vw,2.3rem)}
-.qr{width:150px;border-radius:14px;margin-top:24px;cursor:zoom-in}
+.qr{width:150px;border-radius:14px;cursor:zoom-in}
+.qr-row{display:flex;align-items:center;gap:20px;flex-wrap:wrap;margin-top:24px}
+.menu-cta{margin-top:22px}
 .posters{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .posters img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;cursor:zoom-in;transition:transform .5s var(--ease)}
 .posters img:nth-child(even){margin-top:40px}
