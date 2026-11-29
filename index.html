@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=11">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Hotel Aahok Na","alternateName":"আহক না","foundingDate":"2022","logo":"https://borasubhra.github.io/hotel-aahok-na/assets/img/logo-480.png","servesCuisine":["Assamese","North Indian","Tandoor","Fast Food"],"geo":{"@type":"GeoCoordinates","latitude":26.6916445,"longitude":93.9395466},"address":{"@type":"PostalAddress","addressLocality":"Dergaon","addressRegion":"Assam","addressCountry":"IN"},"sameAs":["https://www.instagram.com/hotelaahokna","https://www.facebook.com/hotelaahokna"]}
 </script>
@@ -158,7 +158,7 @@
       <p class="eyebrow">From our kitchen</p>
       <h2>Signature plates</h2>
       <p class="sub">A taste of what comes out of the Aahok Na kitchen. Ask your server for today's specials.</p>
-      <a class="btn menu-cta" href="https://hotelaahokna.netlify.app/" target="_blank" rel="noopener">View our full menu <span aria-hidden="true">↗</span></a>
+      <a class="btn menu-cta" href="#full-menu">See the full menu &amp; prices <span aria-hidden="true">↓</span></a>
     </div>
     <div class="dish-rail" id="dishRail">
       <figure class="dish reveal"><img src="assets/img/img02.jpg" alt="Aahok Na veg thali with dal, bhaji and papad" loading="lazy"><figcaption><b>Aahok Na Thali</b><span>Dal · bhaji · papad · chutney</span></figcaption></figure>
@@ -175,6 +175,15 @@
     <div class="rail-nav">
       <button type="button" data-dir="-1" aria-label="Previous dishes">←</button>
       <button type="button" data-dir="1" aria-label="Next dishes">→</button>
+    </div>
+
+    <div class="full-menu" id="full-menu">
+      <div class="head reveal">
+        <p class="eyebrow">The full menu</p>
+        <h2>Everything we cook, <em>with prices</em></h2>
+        <p class="sub">Search for a dish, pick a category or filter veg / non-veg. Half and full plate prices are shown side by side.</p>
+      </div>
+      <div class="menu-board reveal" id="menuBoard"></div>
     </div>
 
     <div class="specials">
@@ -376,8 +385,9 @@
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-<script src="assets/route.js?v=9"></script>
-<script src="intro.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="assets/route.js?v=11"></script>
+<script src="intro.js?v=11"></script>
+<script src="app.js?v=11"></script>
+<script src="assets/menu.js?v=11"></script>
 </body>
 </html>
