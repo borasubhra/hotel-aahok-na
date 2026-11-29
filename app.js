@@ -11,16 +11,16 @@
      INTRO (see intro.js) — then the arrival film
      ================================================================ */
   let introDone = false;
-  const playIntro = () => {
+  const playIntro = (opts) => {
     introDone = false;
-    window.AahokIntro.start(() => { introDone = true; startFilm(0); });
+    window.AahokIntro.start(() => { introDone = true; startFilm(0); }, opts);
   };
   $("#replayJourney").addEventListener("click", () => {
     pauseFilm();
     document.documentElement.style.scrollBehavior = "auto";
     window.scrollTo(0, 0);
     document.documentElement.style.scrollBehavior = "";
-    playIntro();
+    playIntro({ gesture: true });
   });
 
   /* ================================================================

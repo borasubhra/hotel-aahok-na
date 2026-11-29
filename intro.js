@@ -178,6 +178,31 @@
     return pins;
   }
 
+  /* ---------- welcome tap: browsers only allow sound after one tap, so the
+     journey opens with a "Begin" button that also starts the music.  The map
+     keeps loading in the background while the visitor reads the welcome.  ---------- */
+  let gestureGiven = false;
+  async function gate(id) {
+    const music = () => window.AahokMusic;            // looked up when needed (music.js loads after this file)
+    if (gestureGiven) { if (music()) music().begin(); return; }   // replay button: that click counts
+    // wait (briefly) for the page's scripts to finish so we can ask whether sound is already allowed
+    if (document.readyState === "loading") await new Promise((r) => document.addEventListener("DOMContentLoaded", r, { once: true }));
+    const forceGate = /[?&]gate\b/.test(location.search);   // ?gate in the link always shows the Begin button (for testing)
+    if (!forceGate && music() && music().tryAutoplay()) return;     // this browser already allows sound
+    const intro = $("#intro"), btn = $("#beginBtn");
+    intro.classList.add("gate");
+    btn.focus({ preventScroll: true });
+    await new Promise((resolve) => {
+      const go = () => {
+        btn.removeEventListener("click", go);
+        if (music()) music().begin();                 // start sound inside the tap itself
+        resolve();
+      };
+      btn.addEventListener("click", go);
+    });
+    intro.classList.remove("gate");
+  }
+
   /* ---------- the show (north-up on landscape screens) ---------- */
   async function play(id) {
     const route = window.AAHOK_ROUTE || [STOPS.guwahati.at, STOPS.nagaon.at, HOTEL];
@@ -198,7 +223,10 @@
     warmAll(bounds);
 
     buildMap([62, 16], innerWidth < 700 ? 1.15 : 1.5);
-    const ok = await Promise.race([new Promise((r) => map.once("load", () => r(true))), sleep(9000).then(() => false)]);
+    const loaded = new Promise((r) => map.once("load", () => r(true)));
+    await gate(id);
+    if (id !== run) return;
+    const ok = await Promise.race([loaded, sleep(9000).then(() => false)]);
     if (!alive(id)) return;
     if (!ok) return finish(id);
     map.on("error", () => {});                 // a single missing tile must never stop the show
@@ -292,7 +320,10 @@
     const route = window.AAHOK_ROUTE;
     const lons = route.map((p) => p[0]), lats = route.map((p) => p[1]);
     buildMap([92.8, 26.45], 6.8);
-    const ok = await Promise.race([new Promise((r) => map.once("load", () => r(true))), sleep(8000).then(() => false)]);
+    const loaded = new Promise((r) => map.once("load", () => r(true)));
+    await gate(id);
+    if (id !== run) return;
+    const ok = await Promise.race([loaded, sleep(8000).then(() => false)]);
     if (!alive(id) || !ok) return finish(id);
     addRouteLayers(route);
     const pins = addPins();
@@ -324,7 +355,7 @@
     if (map) { map.remove(); map = null; }
     $("#globe").innerHTML = "";
     $("#globe").classList.remove("dip");
-    $("#intro").classList.remove("ready", "gone", "pins");
+    $("#intro").classList.remove("ready", "gone", "pins", "gate");
     $("#introLoading").classList.remove("hide");
     $("#introCard").classList.remove("show");
     $("#introBar").style.width = "0%";
@@ -336,12 +367,15 @@
     finished = true;
     run++;
     $("#intro").classList.add("gone");
+    $("#intro").classList.remove("gate");
     document.body.classList.remove("is-intro");
+    if (window.AahokMusic) window.AahokMusic.endJourney();     // music fades out as we arrive
     if (onDone) onDone();
     setTimeout(() => { if (finished && map) { map.remove(); map = null; } }, 1800);
   }
-  function start(cb) {
+  function start(cb, opts = {}) {
     onDone = cb;
+    gestureGiven = !!opts.gesture;
     reset();
     finished = false;
     const id = ++run;

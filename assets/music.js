@@ -122,7 +122,6 @@
   const pref = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const setPref = (v) => { try { localStorage.setItem(KEY, v); } catch {} };
   const btn = document.getElementById("musicBtn");
-  const hint = document.getElementById("musicHint");
 
   function paint() {
     if (btn) {
@@ -131,15 +130,18 @@
       btn.setAttribute("aria-label", playing ? "Turn background music off" : "Turn background music on");
       btn.title = playing ? "Music on — tap to turn off" : "Music off — tap to play";
     }
-    if (hint) hint.hidden = playing || pref() === "off";
   }
-  function start() {
-    if (!AC) return;
+  function init() {
+    if (!AC) return false;
     if (!ctx) {
       ctx = new AC();
       master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
       engine = createEngine(ctx, master);
     }
+    return true;
+  }
+  function start() {
+    if (!init()) return;
     ctx.resume();
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
@@ -150,33 +152,34 @@
     engine.scheduleUntil(ctx.currentTime + 2);
     playing = true; paint();
   }
-  function stop() {
+  function stop(fade = 1.2) {
     if (!ctx) return;
     const now = ctx.currentTime;
     master.gain.cancelScheduledValues(now);
     master.gain.setValueAtTime(master.gain.value, now);
-    master.gain.linearRampToValueAtTime(0, now + 1.2);
-    clearInterval(timer);
-    setTimeout(() => { if (!playing) ctx.suspend(); }, 1400);
+    master.gain.linearRampToValueAtTime(0, now + fade);
     playing = false; paint();
+    setTimeout(() => { if (!playing) { clearInterval(timer); ctx.suspend(); } }, fade * 1000 + 300);
+  }
+  // Used by the journey: start on the "Begin" tap, fade out on arrival at the hotel
+  const begin = () => { if (pref() !== "off") start(); };
+  const endJourney = () => { if (playing) stop(4); };
+  // Some browsers (e.g. for a returning visitor) allow sound straight away; then no tap is needed
+  function tryAutoplay() {
+    if (pref() === "off" || !init()) return false;
+    if (ctx.state !== "running") return false;
+    start(); return true;
   }
 
   if (btn) btn.addEventListener("click", (e) => {
     e.stopPropagation();
     if (playing) { stop(); setPref("off"); } else { setPref("on"); start(); }
   });
-  // first interaction anywhere starts the music (unless the visitor switched it off before)
-  const first = (e) => {
-    if (e.target && e.target.closest && e.target.closest("#musicBtn")) return;
-    ["pointerdown", "keydown", "touchstart"].forEach((t) => removeEventListener(t, first, true));
-    if (pref() !== "off" && !playing) start();
-  };
-  ["pointerdown", "keydown", "touchstart"].forEach((t) => addEventListener(t, first, true));
   document.addEventListener("visibilitychange", () => {
     if (!ctx) return;
     if (document.hidden) ctx.suspend(); else if (playing) ctx.resume();
   });
   paint();
 
-  window.AahokMusic = { start, stop, get playing() { return playing; }, createEngine };
+  window.AahokMusic = { start, stop, begin, endJourney, tryAutoplay, get playing() { return playing; }, createEngine };
 })();

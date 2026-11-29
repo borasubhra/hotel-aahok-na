@@ -454,9 +454,19 @@ body.is-intro .wa-float{display:none}
 .music-btn.on{border-color:rgba(230,180,94,.6)}
 .music-btn.on .note{display:none}.music-btn.on .bars{display:flex}
 .music-btn:not(.on)::after{content:"";position:absolute;width:26px;height:2px;background:var(--cream);opacity:.6;transform:rotate(-45deg)}
-.music-hint{position:absolute;top:max(26px,env(safe-area-inset-top));right:110px;font-size:.78rem;letter-spacing:.06em;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px;animation:hintpulse 2.4s ease-in-out infinite}
-.music-hint span{color:var(--gold-2);font-size:1rem}
-.music-hint[hidden]{display:none}
-@keyframes hintpulse{50%{opacity:.45}}
-@media (max-width:560px){.music-hint{top:auto;bottom:118px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.music-btn .bars i{animation:none;height:10px}}
+
+/* ============ WELCOME GATE (the tap that starts the music) ============ */
+.intro-gate{display:none;flex-direction:column;align-items:center;gap:14px;text-align:center;text-transform:none;letter-spacing:0}
+#intro.gate .intro-gate{display:flex;animation:gatein .8s var(--ease)}
+#intro.gate .loading-line{display:none}
+#intro.gate .intro-loading img{animation:none}
+@keyframes gatein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.gate-title{font-family:var(--serif);font-size:clamp(1.3rem,3vw,1.8rem);color:var(--cream)}
+.gate-btn{font-size:1.05rem;padding:15px 30px;animation:gateglow 2.4s ease-in-out infinite}
+.gate-btn svg{width:20px;height:20px}
+@keyframes gateglow{50%{box-shadow:0 0 0 10px rgba(230,180,94,.12),0 10px 30px -10px rgba(230,180,94,.6)}}
+.intro-gate small{color:rgba(246,237,223,.6);font-size:.82rem;letter-spacing:.04em}
+.intro-loading .loading-line{display:flex;align-items:center;gap:12px}
+.intro-loading .loading-line i{width:18px;height:18px;border-radius:50%;border:2px solid rgba(230,180,94,.25);border-top-color:var(--gold);animation:spin 1.1s linear infinite}
+#intro.gate .intro-card,#intro.gate .intro-track{opacity:0}

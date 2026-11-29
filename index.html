@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Hotel Aahok Na","alternateName":"আহক না","foundingDate":"2022","logo":"https://hotelahokna.com/assets/img/logo-480.png","url":"https://hotelahokna.com/","image":"https://hotelahokna.com/assets/img/og-image.jpg","servesCuisine":["Assamese","North Indian","Tandoor","Fast Food"],"geo":{"@type":"GeoCoordinates","latitude":26.6916445,"longitude":93.9395466},"address":{"@type":"PostalAddress","addressLocality":"Dergaon","addressRegion":"Assam","addressCountry":"IN"},"sameAs":["https://www.instagram.com/hotelaahokna","https://www.facebook.com/hotelaahokna"]}
 </script>
@@ -31,7 +31,15 @@
   <div class="intro-stars" aria-hidden="true"></div>
   <div id="globe"></div>
   <div class="intro-grade" aria-hidden="true"></div>
-  <div class="intro-loading" id="introLoading"><img src="assets/img/logo-256.png" alt="" width="132" height="132"><span><i></i>Preparing your journey</span></div>
+  <div class="intro-loading" id="introLoading">
+    <img src="assets/img/logo-256.png" alt="" width="132" height="132">
+    <div class="intro-gate">
+      <p class="gate-title">From Guwahati to our door</p>
+      <button class="btn gate-btn" id="beginBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>Begin the journey</button>
+      <small>&#9834; With soft music &middot; about 20 seconds</small>
+    </div>
+    <span class="loading-line"><i></i>Preparing your journey</span>
+  </div>
   <div class="intro-brand">
     <img src="assets/img/logo-256.png" alt="Hotel Aahok Na logo" width="52" height="52">
     <span class="intro-brand-text">
@@ -54,7 +62,6 @@
       <li data-step="hotel">Aahok Na</li>
     </ol>
   </div>
-  <p class="music-hint" id="musicHint" hidden><span aria-hidden="true">♪</span> Tap anywhere for music</p>
   <button class="intro-skip" id="skipIntro" type="button">Skip <span aria-hidden="true">→</span></button>
 </section>
 
@@ -401,13 +408,13 @@
 </div>
 
 <script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
-<script src="assets/config.js?v=13"></script>
-<script src="assets/route.js?v=13"></script>
-<script src="intro.js?v=13"></script>
-<script src="assets/content-default.js?v=13"></script>
-<script src="app.js?v=13"></script>
-<script src="assets/menu.js?v=13"></script>
-<script src="assets/live.js?v=13"></script>
-<script src="assets/music.js?v=14"></script>
+<script src="assets/config.js?v=15"></script>
+<script src="assets/route.js?v=15"></script>
+<script src="intro.js?v=17"></script>
+<script src="assets/content-default.js?v=15"></script>
+<script src="app.js?v=15"></script>
+<script src="assets/menu.js?v=15"></script>
+<script src="assets/live.js?v=15"></script>
+<script src="assets/music.js?v=15"></script>
 </body>
 </html>
