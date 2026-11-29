@@ -172,7 +172,7 @@
       new maplibregl.Marker({ element: wrap, anchor: k === "dergaon" ? "left" : "bottom-left", offset: [-7, 7] }).setLngLat(s.at).addTo(map);
     }
     const wrap = document.createElement("div");
-    wrap.innerHTML = `<div class="hotel-pin"><i></i><b>Hotel Aahok Na <span class="as">· আহক না</span></b></div>`;
+    wrap.innerHTML = `<div class="hotel-pin"><i></i><b><img src="assets/img/logo-256.png" alt="">Hotel Aahok Na <span class="as">· আহক না</span></b></div>`;
     pins.hotel = wrap.firstChild;
     new maplibregl.Marker({ element: wrap }).setLngLat(HOTEL).addTo(map);
     return pins;
