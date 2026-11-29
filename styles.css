@@ -66,7 +66,7 @@ h3{font-size:1.4rem}
 .intro-card .k{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-2);font-variant-numeric:tabular-nums;margin-bottom:6px}
 .intro-card h2{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:400;line-height:1.1}
 .intro-card .m{margin-top:8px;font-size:.92rem;color:rgba(246,237,223,.75)}
-.intro-track{position:absolute;left:clamp(16px,5vw,64px);right:clamp(16px,5vw,64px);bottom:max(30px,env(safe-area-inset-bottom))}
+.intro-track{position:absolute;left:max(84px,clamp(16px,5vw,64px));right:clamp(16px,5vw,64px);bottom:max(30px,env(safe-area-inset-bottom))}
 .intro-bar{height:2px;background:rgba(246,237,223,.14);border-radius:2px;overflow:hidden}
 .intro-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--ember));transition:width .5s linear}
 #introSteps{display:flex;justify-content:space-between;list-style:none;margin-top:10px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,237,223,.38)}
@@ -442,3 +442,21 @@ h3{font-size:1.4rem}
 .wa-float svg{width:30px;height:30px;fill:#fff}
 .wa-float[hidden]{display:none}
 body.is-intro .wa-float{display:none}
+
+/* ============ BACKGROUND MUSIC ============ */
+.music-btn{position:fixed;left:18px;bottom:18px;z-index:120;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:rgba(14,11,9,.72);border:1px solid rgba(246,237,223,.25);backdrop-filter:blur(8px);color:var(--cream);transition:transform .3s,background .3s}
+.music-btn:hover{transform:scale(1.06);background:rgba(14,11,9,.9)}
+.music-btn .note{width:20px;height:20px;fill:currentColor;opacity:.75}
+.music-btn .bars{display:none;align-items:flex-end;gap:3px;height:18px}
+.music-btn .bars i{width:3px;border-radius:2px;background:var(--gold);animation:eq 1.2s ease-in-out infinite}
+.music-btn .bars i:nth-child(2){animation-delay:-.4s}.music-btn .bars i:nth-child(3){animation-delay:-.8s}
+@keyframes eq{0%,100%{height:5px}50%{height:17px}}
+.music-btn.on{border-color:rgba(230,180,94,.6)}
+.music-btn.on .note{display:none}.music-btn.on .bars{display:flex}
+.music-btn:not(.on)::after{content:"";position:absolute;width:26px;height:2px;background:var(--cream);opacity:.6;transform:rotate(-45deg)}
+.music-hint{position:absolute;top:max(26px,env(safe-area-inset-top));right:110px;font-size:.78rem;letter-spacing:.06em;color:rgba(255,255,255,.75);display:flex;align-items:center;gap:8px;animation:hintpulse 2.4s ease-in-out infinite}
+.music-hint span{color:var(--gold-2);font-size:1rem}
+.music-hint[hidden]{display:none}
+@keyframes hintpulse{50%{opacity:.45}}
+@media (max-width:560px){.music-hint{top:auto;bottom:118px;right:auto;left:50%;transform:translateX(-50%);white-space:nowrap}}
+@media (prefers-reduced-motion:reduce){.music-btn .bars i{animation:none;height:10px}}

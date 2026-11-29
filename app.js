@@ -72,13 +72,7 @@
   function pauseFilm() { film.pause(); filmBg.pause(); }
   film.addEventListener("ended", () => startFilm(chapter + 1));
   film.addEventListener("timeupdate", () => { if (Math.abs(filmBg.currentTime - film.currentTime) > 0.4) filmBg.currentTime = film.currentTime; });
-  const soundBtn = $("#filmSound");
-  soundBtn.classList.add("muted");
-  soundBtn.addEventListener("click", () => {
-    film.muted = !film.muted;
-    soundBtn.classList.toggle("muted", film.muted);
-    soundBtn.setAttribute("aria-label", film.muted ? "Turn sound on" : "Turn sound off");
-  });
+  film.muted = filmBg.muted = true;            // videos are silent; the site has its own soft music
   new IntersectionObserver(([e]) => {
     if (!introDone) return;
     e.isIntersecting ? film.play().then(() => filmBg.play()).catch(() => {}) : pauseFilm();
