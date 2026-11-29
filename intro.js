@@ -1,5 +1,5 @@
 /* Hotel Aahok Na — cinematic arrival intro
-   Earth → Assam → Guwahati → (real road) → Nagaon → Dergaon → Hotel Aahok Na
+   Earth → Assam → Guwahati → (real road) → Nagaon → Kaziranga → Dergaon → Hotel Aahok Na
 
    Comfort rules used throughout:
    • the camera never chases or spins along the road — north stays up while driving
@@ -14,6 +14,7 @@
   const STOPS = {
     guwahati: { at: [91.7362, 26.1445], name: "Guwahati" },
     nagaon:   { at: [92.6840, 26.3464], name: "Nagaon" },
+    kaziranga:{ at: [93.4124, 26.5895], name: "Kaziranga" },   // Kohora gate, on NH-715
     dergaon:  { at: [93.9667, 26.7000], name: "Dergaon" },
   };
   const ROAD_KM = 280;               // road distance Guwahati → Aahok Na via Nagaon (OSRM)
@@ -212,6 +213,7 @@
     for (let i = 0; i < cum.length; i++) cum[i] *= k;
     const nearest = (pt) => route.reduce((b, p, i) => (haversine(p, pt) < haversine(route[b], pt) ? i : b), 0);
     const nagaonKm = cum[nearest(STOPS.nagaon.at)];
+    const kazirangaKm = cum[nearest(STOPS.kaziranga.at)];
     const pointAt = (km) => {
       let lo = 0, hi = cum.length - 1;
       while (lo < hi - 1) { const m = (lo + hi) >> 1; cum[m] <= km ? (lo = m) : (hi = m); }
@@ -291,10 +293,19 @@
     step("nagaon");
     pins.nagaon.classList.add("lit");
     caption(`${Math.round(nagaonKm)} km`, "Nagaon", "A good place to stretch — halfway there");
-    await sleep(900);
+    await sleep(450);
 
-    caption(`${Math.round(nagaonKm)} km from Guwahati`, "Towards Upper Assam", "Tea gardens and paddy fields on both sides");
-    await drive(nagaonKm, ROAD_KM, 4200, ovZoom + 0.15, ovZoom + 0.3);
+    caption(`${Math.round(nagaonKm)} km from Guwahati`, "Towards Kaziranga", "Tea gardens and paddy fields on both sides");
+    await drive(nagaonKm, kazirangaKm, 2800, ovZoom + 0.15, ovZoom + 0.22);
+    if (!alive(id)) return;
+
+    step("kaziranga");
+    pins.kaziranga.classList.add("lit");
+    caption(`${Math.round(kazirangaKm)} km`, "Kaziranga National Park", "Home of the one-horned rhino — the highway runs along the park");
+    await sleep(550);
+
+    caption(`${Math.round(kazirangaKm)} km from Guwahati`, "Towards Upper Assam", "Along the park's edge, on to Dergaon");
+    await drive(kazirangaKm, ROAD_KM, 2400, ovZoom + 0.22, ovZoom + 0.3);
     if (!alive(id)) return;
 
     step("dergaon", 0.78);
@@ -335,7 +346,7 @@
     $("#introLoading").classList.add("hide");
     $("#intro").classList.add("ready");
     step("dergaon", 0.7);
-    caption("The road from Guwahati", "Guwahati → Nagaon → Dergaon", `${ROAD_KM} km · about 3½ hours`);
+    caption("The road from Guwahati", "Guwahati → Nagaon → Kaziranga → Dergaon", `${ROAD_KM} km · about 3½ hours`);
     await sleep(3800);
     if (!alive(id)) return;
     $("#globe").classList.add("dip");

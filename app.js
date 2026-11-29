@@ -27,7 +27,7 @@
      HERO FILM — arrival → entrance → inside → food → happy guests
      ================================================================ */
   const film = $("#heroFilm"), filmBg = $("#heroBg"), journey = $("#journey");
-  const fixedStops = $$("li", journey).length;          // Guwahati · Nagaon · Dergaon
+  const fixedStops = $$("li", journey).length;          // Guwahati · Nagaon · Kaziranga · Dergaon
   let CHAPTERS = [], chapter = 0, journeyItems = [];
 
   function setChapters(list) {
