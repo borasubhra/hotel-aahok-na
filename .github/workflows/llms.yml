@@ -21,7 +21,7 @@ jobs:
         run: |
           if git diff --quiet -- llms.txt; then echo "No changes"; exit 0; fi
           # ignore a change that is only the "updated <date>" line
-          if [ "$(git diff -U0 -- llms.txt | grep -E '^[+-][^+-]' | grep -vc 'updated 20')" = "0" ]; then
+          if diff -q <(git show HEAD:llms.txt | grep -v 'updated 20') <(grep -v 'updated 20' llms.txt) > /dev/null; then
             echo "Only the date changed - skipping"; git checkout -- llms.txt; exit 0
           fi
           git config user.name "github-actions[bot]"
