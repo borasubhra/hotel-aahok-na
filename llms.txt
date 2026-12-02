@@ -1,0 +1,41 @@
+# Hotel Aahok Na (হোটেল আহক না)
+
+> Roadside restaurant and hotel on the highway just before Dergaon, Golaghat district, Assam, India. Established 2022. Serves Assamese thalis, home-style curries (duck, pork, mutton, fish, chicken), tandoor, and fast food, with courtyard and bonfire seating and simple guest rooms for highway travellers. "Aahok na" means "do come in" in Assamese. Motto: Good Food… Good Mood.
+
+## Key facts
+
+- Name: Hotel Aahok Na (also written Hotel Ahok Na; Assamese: হোটেল আহক না)
+- Type: Restaurant with guest rooms (Assamese and North Indian food)
+- Established: 2022
+- Location: On the highway about 3 km before Dergaon town, Assam, India (coordinates 26.6916445, 93.9395466)
+- Distance: about 280 km / 3½ hours by road from Guwahati, via Nagaon (about 156 km / 2 hours from Nagaon)
+- Seating: indoor dining hall, open courtyard, bonfire area in the evenings
+- Rooms: clean, simple rooms with fresh linen and a sitting corner, aimed at travellers on the Guwahati – Jorhat route
+- Website: https://hotelahokna.com/
+- Directions: https://www.google.com/maps/dir/?api=1&destination=26.6916445,93.9395466
+- Instagram: https://www.instagram.com/hotelaahokna
+- Facebook: https://www.facebook.com/hotelaahokna
+
+## Food
+
+- Thali: Aahok Na Special Thali (chef's special), plus veg, egg, fish, chicken, duck, mutton and pork thalis
+- Assamese gravies: til chicken, Assamese chicken curry, duck gravy and duck masala, Assamese mutton curry, Assamese-style pork curry, pork til, fish curry and fish fry (salani / local fish)
+- Tandoor: Aahok Na Special Tandoor Chicken, tandoor chicken tikka, paneer tikka
+- Non-veg fry: chicken and pork dry fry, chilli chicken, chilli pork, duck dry fry
+- Veg: dal fry, dal tadka, dal makhni, mixed veg, matar / palak / kadai paneer, paneer butter masala
+- Rice and biryani: jeera rice, chicken Hyderabadi, paneer and mutton biryani
+- Breads: tawa and tandoori roti, parathas (aloo, lachha), plain / butter / garlic / cheese garlic naan
+- Fast food: chowmein, pulao, fried rice, rolls, momos, burgers, maggi, chicken pakora, chicken lollipop
+- Drinks: tea, matka (clay-pot) special chai, coffee, cold coffee
+- Prices are in Indian rupees (₹); most dishes are about ₹60–₹430, and many come in half / full portions. Prices change; the current menu with prices is on the website.
+
+## Pages
+
+- [Home and arrival film](https://hotelahokna.com/): the journey from Guwahati to the hotel, and videos of the entrance, courtyard, kitchen and dining
+- [Our story](https://hotelahokna.com/#story): about the hotel
+- [Full menu with prices](https://hotelahokna.com/#full-menu): every dish, searchable, with veg / non-veg filter
+- [Rooms](https://hotelahokna.com/#stay): stay the night
+- [Gallery](https://hotelahokna.com/#gallery): food, the place, rooms and happy guests
+- [Guest reviews](https://hotelahokna.com/#reviews): published guest reviews and replies from the hotel
+- [How to reach us](https://hotelahokna.com/#visit): directions and map
+- [Digital menu (QR)](https://hotelahokna.netlify.app/): the menu guests scan at the table
