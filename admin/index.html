@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="admin.css?v=1">
+<link rel="stylesheet" href="admin.css?v=3">
 </head>
 <body>
 
@@ -47,6 +47,7 @@
     </a>
     <nav class="tabs" id="tabs">
       <button data-tab="reviews" class="on">Reviews <i class="badge" id="pendingBadge" hidden>0</i></button>
+      <button data-tab="visitors">Visitors</button>
       <button data-tab="menu">Menu</button>
       <button data-tab="media">Photos &amp; Videos</button>
       <button data-tab="info">Hotel info</button>
@@ -84,6 +85,33 @@
   </section>
 
   <!-- MENU -->
+  <!-- VISITORS -->
+  <section class="panel" data-panel="visitors" hidden>
+    <div class="panel-head">
+      <div>
+        <h2>Website visitors</h2>
+        <p class="muted">How many people open hotelahokna.com, where they come from and what they look at. Anonymous counts only, and your own visits are not counted.</p>
+      </div>
+      <div class="seg" id="visRange">
+        <button data-d="7">7 days</button>
+        <button data-d="30" class="on">30 days</button>
+        <button data-d="90">90 days</button>
+      </div>
+    </div>
+    <div class="stats" id="visStats"></div>
+    <div class="vis-card">
+      <h3 id="visChartTitle">Visitors per day</h3>
+      <div class="vis-chart" id="visChart"></div>
+    </div>
+    <div class="vis-grid">
+      <div class="vis-card"><h3>Where they come from</h3><div id="visSources"></div></div>
+      <div class="vis-card"><h3>Phone or computer</h3><div id="visDevices"></div></div>
+      <div class="vis-card"><h3>What they looked at</h3><div id="visSections"></div></div>
+      <div class="vis-card"><h3>Buttons tapped</h3><p class="muted small">Calls, WhatsApp and directions are people getting in touch or coming over.</p><div id="visTaps"></div></div>
+      <div class="vis-card"><h3>The opening journey</h3><div id="visJourney"></div></div>
+    </div>
+  </section>
+
   <section class="panel" data-panel="menu" hidden>
     <div class="panel-head">
       <div>
@@ -134,6 +162,6 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script src="../assets/config.js?v=12"></script>
-<script src="admin.js?v=1"></script>
+<script src="admin.js?v=2"></script>
 </body>
 </html>

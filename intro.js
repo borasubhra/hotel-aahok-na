@@ -189,7 +189,10 @@
     // wait (briefly) for the page's scripts to finish so we can ask whether sound is already allowed
     if (document.readyState === "loading") await new Promise((r) => document.addEventListener("DOMContentLoaded", r, { once: true }));
     const forceGate = /[?&]gate\b/.test(location.search);   // ?gate in the link always shows the Begin button (for testing)
-    if (!forceGate && music() && music().tryAutoplay()) return;     // this browser already allows sound
+    if (!forceGate && music() && music().tryAutoplay()) {           // this browser already allows sound
+      if (window.AahokTrack) window.AahokTrack.journeyBegin();
+      return;
+    }
     const intro = $("#intro"), btn = $("#beginBtn");
     intro.classList.add("gate");
     btn.focus({ preventScroll: true });
@@ -381,6 +384,7 @@
     $("#intro").classList.remove("gate");
     document.body.classList.remove("is-intro");
     if (window.AahokMusic) window.AahokMusic.endJourney();     // music fades out as we arrive
+    if (id !== undefined && window.AahokTrack) window.AahokTrack.journeyComplete();   // reached the hotel (not skipped)
     if (onDone) onDone();
     setTimeout(() => { if (finished && map) { map.remove(); map = null; } }, 1800);
   }

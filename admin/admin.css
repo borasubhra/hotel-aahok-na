@@ -145,3 +145,23 @@ code{background:#efe6d6;padding:1px 6px;border-radius:6px;font-size:.88em}
   .cat-fields{grid-template-columns:1fr}
   .panel-head h2{font-size:1.5rem}
 }
+
+/* ---------- visitors ---------- */
+.stats small{display:block;margin-top:2px;font-size:.75rem}
+.vis-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.vis-card h3{font-family:var(--serif);font-weight:600;font-size:1.05rem;margin-bottom:10px}
+.vis-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.vis-grid .vis-card{margin-bottom:0}
+.vis-chart svg{width:100%;height:auto;display:block}
+.vis-chart .bar{fill:var(--brand);opacity:.85}
+.vis-chart .bar:hover{opacity:1}
+.vis-chart .grid{stroke:#efe6d6;stroke-dasharray:3 4}
+.vis-chart .base{stroke:#d9cdb8}
+.vis-chart .axis{font-size:11px;fill:var(--muted);font-family:var(--sans)}
+.hbars{list-style:none;display:grid;gap:8px}
+.hbars li{display:grid;grid-template-columns:minmax(96px,44%) 1fr auto 38px;align-items:center;gap:10px;font-size:.88rem}
+.hb-label{line-height:1.25}
+.hb-track{height:8px;background:#f3ece0;border-radius:4px;overflow:hidden}
+.hb-track i{display:block;height:100%;background:var(--brand-2);border-radius:4px}
+.hbars b{font-variant-numeric:tabular-nums}
+.hbars small{color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
